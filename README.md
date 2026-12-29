@@ -1,6 +1,8 @@
-# Orchard [![Build Status](https://secure.travis-ci.org/abedra/orchard.png)](http://travis-ci.org/abedra/orchard?branch=master) [![License](http://img.shields.io/:license-apache-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0.html) 
+# Orchard [![CI](https://github.com/abedra/orchard/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/abedra/orchard/actions/workflows/ci.yml) [![License](http://img.shields.io/:license-apache-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0.html) 
 
 A CIDR processing library for Java. Supports IPv4 and IPv6 Addresses.
+
+Requires Java 17 or later.
 
 ## Installation
 
@@ -8,7 +10,7 @@ A CIDR processing library for Java. Supports IPv4 and IPv6 Addresses.
 <dependency>
     <groupId>com.aaronbedra</groupId>
     <artifactId>orchard</artifactId>
-    <version>0.2.0</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 

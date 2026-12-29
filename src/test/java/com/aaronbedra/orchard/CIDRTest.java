@@ -1,8 +1,8 @@
 package com.aaronbedra.orchard;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CIDRTest {
     @Test
@@ -33,68 +33,68 @@ public class CIDRTest {
                 .contains("1fff:0:0a88:85a3:0:0:ac1f:8002"));
     }
 
-    @Test(expected = OrchardException.class)
-    public void testNullAddress() throws OrchardException {
-        CIDR.valueOf("1.1.1.0/24").contains(null);
+    @Test
+    public void testNullAddress() {
+        assertThrows(OrchardException.class, () -> CIDR.valueOf("1.1.1.0/24").contains(null));
     }
 
-    @Test(expected = OrchardException.class)
-    public void testNullCIDR() throws OrchardException {
-        CIDR.valueOf(null).contains("1.1.1.15");
+    @Test
+    public void testNullCIDR() {
+        assertThrows(OrchardException.class, () -> CIDR.valueOf(null).contains("1.1.1.15"));
     }
 
-    @Test(expected = OrchardException.class)
-    public void testCIDRWithNoMask() throws OrchardException {
-        CIDR.valueOf("1.1.1.0").contains("1.1.1.15");
+    @Test
+    public void testCIDRWithNoMask() {
+        assertThrows(OrchardException.class, () -> CIDR.valueOf("1.1.1.0").contains("1.1.1.15"));
     }
 
-    @Test(expected = OrchardException.class)
-    public void testCIDRWithNaNMask() throws OrchardException {
-        CIDR.valueOf("1.1.1.0/foo").contains("1.1.1.15");
+    @Test
+    public void testCIDRWithNaNMask() {
+        assertThrows(OrchardException.class, () -> CIDR.valueOf("1.1.1.0/foo").contains("1.1.1.15"));
     }
 
-    @Test(expected = OrchardException.class)
-    public void testIPv4CIDRWithNegativeMask() throws OrchardException {
-        CIDR.valueOf("1.1.1.0/-8").contains("1.1.1.15");
+    @Test
+    public void testIPv4CIDRWithNegativeMask() {
+        assertThrows(OrchardException.class, () -> CIDR.valueOf("1.1.1.0/-8").contains("1.1.1.15"));
     }
 
-    @Test(expected = OrchardException.class)
-    public void testIPv4CIDRWithHighMask() throws OrchardException {
-        CIDR.valueOf("1.1.1.0/33").contains("1.1.1.15");
+    @Test
+    public void testIPv4CIDRWithHighMask() {
+        assertThrows(OrchardException.class, () -> CIDR.valueOf("1.1.1.0/33").contains("1.1.1.15"));
     }
 
     @Test
     public void testIPv4CIDRCanGetMask() throws OrchardException {
-        assertEquals(CIDR.valueOf("1.1.1.0/32").getMask(), 32);
-        assertEquals(CIDR.valueOf("1.1.1.0/0").getMask(), 0);
+        assertEquals(32, CIDR.valueOf("1.1.1.0/32").getMask());
+        assertEquals(0, CIDR.valueOf("1.1.1.0/0").getMask());
     }
     
     @Test
     public void testIPv4CIDRCanGetAddress() throws OrchardException {
-        assertEquals(CIDR.valueOf("1.1.1.0/32").getAddress().getHostAddress(), "1.1.1.0");
+        assertEquals("1.1.1.0", CIDR.valueOf("1.1.1.0/32").getAddress().getHostAddress());
     }
 
-    @Test(expected = OrchardException.class)
-    public void testIPv6CIDRWithLowMask() throws OrchardException {
-        CIDR.valueOf("1fff:0:0a88:85a3:0:0:ac1f:8001/0")
-                .contains("1fff:0:0a88:85a3:0:0:ac1f:8002");
+    @Test
+    public void testIPv6CIDRWithLowMask() {
+        assertThrows(OrchardException.class, () -> CIDR.valueOf("1fff:0:0a88:85a3:0:0:ac1f:8001/0")
+                .contains("1fff:0:0a88:85a3:0:0:ac1f:8002"));
     }
 
-    @Test(expected = OrchardException.class)
-    public void testIPv6CIDRWithHighMask() throws OrchardException {
-        CIDR.valueOf("1fff:0:0a88:85a3:0:0:ac1f:8001/129")
-                .contains("1fff:0:0a88:85a3:0:0:ac1f:8002");
+    @Test
+    public void testIPv6CIDRWithHighMask() {
+        assertThrows(OrchardException.class, () -> CIDR.valueOf("1fff:0:0a88:85a3:0:0:ac1f:8001/129")
+                .contains("1fff:0:0a88:85a3:0:0:ac1f:8002"));
     }
 
     @Test
     public void testIPv6CIDRCanGetMask() throws OrchardException {
-        assertEquals(CIDR.valueOf("1fff:0:0a88:85a3:0:0:ac1f:8001/128").getMask(), 128);
-        assertEquals(CIDR.valueOf("1fff:0:0a88:85a3:0:0:ac1f:8001/8").getMask(), 8);
+        assertEquals(128, CIDR.valueOf("1fff:0:0a88:85a3:0:0:ac1f:8001/128").getMask());
+        assertEquals(8, CIDR.valueOf("1fff:0:0a88:85a3:0:0:ac1f:8001/8").getMask());
     }
 
     @Test
     public void testIPv6CIDRCanGetAddress() throws OrchardException {
-        assertEquals(CIDR.valueOf("1fff:0:a88:85a3:0:0:ac1f:8001/128").getAddress().getHostAddress(), "1fff:0:a88:85a3:0:0:ac1f:8001");
+        assertEquals("1fff:0:a88:85a3:0:0:ac1f:8001", CIDR.valueOf("1fff:0:a88:85a3:0:0:ac1f:8001/128").getAddress().getHostAddress());
     }
 
     @Test
