@@ -2,9 +2,11 @@
 
 A CIDR processing library for Java. Supports IPv4 and IPv6 Addresses.
 
-Requires Java 17 or later.
+Building the current source requires Java 21 or later. New builds target Java 21.
 
 ## Installation
+
+The previously published 1.0.0 release targets Java 11.
 
 ```xml
 <dependency>
@@ -30,4 +32,12 @@ if (CIDR.valueOf("1.1.1.0/24").contains("1.1.1.2")) {
 import com.aaronbedra.orchard.CIDR;
 
 int mask = CIDR.valueOf("1.1.1.0/24").getMask();
+```
+
+## Development
+
+Run the tests and build checks with Java 21 or later and Maven 3.9 or later:
+
+```bash
+mvn -B verify
 ```
