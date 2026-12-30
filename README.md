@@ -6,13 +6,13 @@ Building the current source requires Java 21 or later. New builds target Java 21
 
 ## Installation
 
-The previously published 1.0.0 release targets Java 11.
+Orchard 2.0.0 requires Java 21 or later. The earlier 1.0.0 release targets Java 11.
 
 ```xml
 <dependency>
     <groupId>com.aaronbedra</groupId>
     <artifactId>orchard</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 
