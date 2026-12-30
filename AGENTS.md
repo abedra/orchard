@@ -66,6 +66,10 @@ mvn -B -Dtest=CIDRTest test
   Java version.
 - Review the relevant diff and `git diff --check`. Report verification results
   and any limitations.
+- The Release workflow verifies version tags, signs artifacts, publishes to
+  Maven Central and creates GitHub Releases. Follow the README release
+  instructions, use the `maven-central` environment for credentials, and
+  keep the POM version and release tag identical.
 - Publish artifacts, sign releases, create tags, commit, or push only when
   requested.
 
